@@ -1,24 +1,107 @@
-# README
+# Code challenge 🧑‍💻
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Congratulations on passing the initial assessment, now it's time to prove your skills!
 
-Things you may want to cover:
+## Objective
 
-* Ruby version
+Your task is to implement a basic service which fetches an org and its users from GitHub's API (you can use either GitHub's REST API or GraphQL API), and stores them in the database (via the GithubUser model and GithubOrg ActiveRecord models)
 
-* System dependencies
+## Getting started
 
-* Configuration
+### Setup
 
-* Database creation
+- Install ruby 3.2.2 and run `gem install bundler`
+- Run `bundle install`
+- Run `rails db:prepare`
 
-* Database initialization
+### Database
 
-* How to run the test suite
+The project uses an SQLite database. Take a look at `db/schema.rb` to understand the structure of the tables.
 
-* Services (job queues, cache servers, search engines, etc.)
+Note that the `source_org_id` column in the `github_orgs` table refers to the org's id in GitHub. Likewise with the `source_user_id` column in the `github_users` table.
 
-* Deployment instructions
+### Implementing the service
 
-* ...
+The service has already been created for you: it's called `GithubSyncService` and lives in `app/services/github_sync_service.rb`. Your task is to implement the `sync` method.
+
+Here's an example of how the service will be invoked (from the rails console). Here we're using the publicly accessible 'docker' org found [here](https://github.com/orgs/docker/people)
+
+```ruby
+GithubSyncService.sync(org_name: "docker")
+```
+
+### Testing your solution
+
+Within the rails console, after running the above command, you should see something like this when you query the org via ActiveRecord:
+
+```
+irb(main):001> GithubOrg.first
+  GithubOrg Load (0.6ms)  SELECT "github_orgs".* FROM "github_orgs" ORDER BY "github_orgs"."id" ASC LIMIT ?  [["LIMIT", 1]]
+=>
+#<GithubOrg:0x00000001063bfd38
+ id: 1,
+ name: "Docker",
+ login: "docker",
+ description: "Docker helps developers bring their ideas to life by conquering the complexity of app development.",
+ url: "https://github.com/docker",
+ avatar_url: "https://avatars.githubusercontent.com/u/5429470?v=4",
+ created_at: Thu, 20 Jun 2024 00:28:40.030241000 UTC +00:00,
+ updated_at: Thu, 20 Jun 2024 00:28:40.030241000 UTC +00:00>
+```
+
+Likewise, you should see something like this when you query the first user:
+
+```
+irb(main):002> GithubUser.first
+  GithubUser Load (0.1ms)  SELECT "github_users".* FROM "github_users" ORDER BY "github_users"."id" ASC LIMIT ?  [["LIMIT", 1]]
+=>
+#<GithubUser:0x00000001059f0578
+ id: 1,
+ github_org_id: 1,
+ login: "akerouanton",
+ firstname: "Albin",
+ lastname: "Kerouanton",
+ avatar_url: "https://avatars.githubusercontent.com/u/557933?v=4",
+ user_type: "User",
+ created_at: Thu, 20 Jun 2024 00:28:40.533189000 UTC +00:00,
+ updated_at: Fri, 21 Jun 2024 09:51:46.017541000 UTC +00:00>
+irb(main):003>
+```
+
+As a bonus, you can also write tests to validate that your solution behaves correctly (See bonus section below)
+
+## Requirements
+
+- You must only use the gems provided in the gemfile. Notably, you must use Faraday for HTTP requests. Links to the documentation for each gem are included in the gemfile
+- The service must be idempotent. That is, if you run the service twice for the same org, it should not create a duplicate org and it should not create duplicate users.
+- If the org/users have changed since the last time the service was called, the org/users should be updated.
+
+Feel free to ask us any clarifying questions you'd like if anything is unclear.
+
+## Bonus
+
+### Bulk upsert
+
+We want to minimise the number of DB calls. You can use the activerecord-import gem to do an 'upsert' which allows inserting/updating multiple records in a single DB query. See the docs at https://github.com/zdennis/activerecord-import
+
+In order to do an upsert via activerecord-import you'll need to specify which columns might conflict (See https://github.com/zdennis/activerecord-import#duplicate-key-update), which will require adding some unique indexes in a database schema migration.
+
+### Tests
+
+You can write rspec tests for the service in `spec/services/github_sync_service_spec.rb`. You must use webmock for stubbing HTTP requests.
+
+To run rspec tests, run `bundle exec rspec`
+
+## Submission
+
+To submit your solution:
+
+- raise a pull request against this repo
+- add a description to the pull request explaining:
+  1. any assumptions you made when writing the code
+  2. any challenges you experienced
+  3. how you would improve the code if you had more time
+
+Then let us know that the PR is ready for review.
+
+We may ask questions or request changes on the pull request, so be prepared to explain your code or make some adjustments.
