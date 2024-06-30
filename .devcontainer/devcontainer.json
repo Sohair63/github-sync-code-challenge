@@ -1,0 +1,10 @@
+{
+	"name": "Coding challenge",
+	"image": "ghcr.io/rails/devcontainer/images/ruby:3.2.2",
+	"features": {
+		"ghcr.io/rails/devcontainer/features/sqlite3": {}
+	},
+	"postCreateCommand": "bundle install && rails db:prepare",
+	// Configure tool-specific properties.
+	"customizations": {}
+}

@@ -6,12 +6,15 @@ ruby "3.2.2"
 gem "rails", "~> 7.1.3", ">= 7.1.3.4"
 gem "sqlite3", "~> 1.4"
 gem "puma", ">= 5.0"
-gem "tzinfo-data", platforms: %i[ windows jruby ]
+gem "tzinfo-data", platforms: %i[windows jruby]
 gem "bootsnap", require: false
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
-  gem "debug", platforms: %i[ mri windows ]
+  gem "debug", platforms: %i[mri windows]
+
+  # Rails specific rubocop rules
+  gem "rubocop-rails", require: false
 end
 
 group :development do
@@ -34,10 +37,6 @@ gem "factory_bot_rails"
 # The gem we use to make HTTP requests
 # See https://github.com/lostisland/faraday
 gem "faraday"
-
-# Allows bulk importing into a database table, with support for upserts.
-# See https://github.com/zdennis/activerecord-import
-gem "activerecord-import"
 
 # This gem allows you to pretty-print objects using `ap` e.g. `ap object`
 gem "awesome_print"

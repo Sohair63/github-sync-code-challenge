@@ -10,7 +10,23 @@ Your task is to implement a basic service which fetches an org and its users fro
 
 ### Setup
 
-- Install ruby 3.2.2 and run `gem install bundler`
+There are two ways to set up this project: with a dev container, or manually.
+
+#### With a dev container
+
+This project comes with a dev container configuration. This means if you use Visual Studio Code or RubyMine, you can open the project in a dev container, and all the setup (installing the right ruby version, installing gems, preparing the database) will be done automatically.
+
+See docs for using dev containers in:
+
+- Visual Studio Code: https://code.visualstudio.com/docs/devcontainers/tutorial (once the devcontainers extension is installed, use cmd+shift+p and run 'Dev containers: Reopen in container')
+- RubyMine: https://www.jetbrains.com/help/ruby/connect-to-devcontainer.html
+
+#### Manually
+
+To manually set up the project, do the following:
+
+- Install ruby 3.2.2
+- Run `gem install bundler`
 - Run `bundle install`
 - Run `rails db:prepare`
 
@@ -77,14 +93,6 @@ As a bonus, you can also write tests to validate that your solution behaves corr
 - If the org/users have changed since the last time the service was called, the org/users should be updated.
 
 Feel free to ask us any clarifying questions you'd like if anything is unclear.
-
-## Bonus
-
-### Bulk upsert
-
-We want to minimise the number of DB calls. You can use the activerecord-import gem to do an 'upsert' which allows inserting/updating multiple records in a single DB query. See the docs at https://github.com/zdennis/activerecord-import
-
-In order to do an upsert via activerecord-import you'll need to specify which columns might conflict (See https://github.com/zdennis/activerecord-import#duplicate-key-update), which will require adding some unique indexes in a database schema migration.
 
 ### Tests
 

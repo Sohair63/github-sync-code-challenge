@@ -1,3 +1,3 @@
-class GithubOrg < ActiveRecord::Base
-  has_many :github_users
+class GithubOrg < ApplicationRecord
+  has_many :github_users, dependent: :destroy
 end
