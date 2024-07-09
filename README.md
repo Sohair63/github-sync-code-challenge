@@ -84,8 +84,6 @@ irb(main):002> GithubUser.first
 irb(main):003>
 ```
 
-As a bonus, you can also write tests to validate that your solution behaves correctly (See bonus section below)
-
 ## Requirements
 
 - You must only use the gems provided in the gemfile. Notably, you must use Faraday for HTTP requests. Links to the documentation for each gem are included in the gemfile
@@ -93,12 +91,6 @@ As a bonus, you can also write tests to validate that your solution behaves corr
 - If the org/users have changed since the last time the service was called, the org/users should be updated.
 
 Feel free to ask us any clarifying questions you'd like if anything is unclear.
-
-### Tests
-
-You can write rspec tests for the service in `spec/services/github_sync_service_spec.rb`. You must use webmock for stubbing HTTP requests.
-
-To run rspec tests, run `bundle exec rspec`
 
 ## Submission
 
