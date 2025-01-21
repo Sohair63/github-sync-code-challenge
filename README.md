@@ -89,8 +89,13 @@ irb(main):003>
 - You must only use the gems provided in the gemfile. Notably, you must use Faraday for HTTP requests. Links to the documentation for each gem are included in the gemfile
 - The service must be idempotent. That is, if you run the service twice for the same org, it should not create a duplicate org and it should not create duplicate users.
 - If the org/users have changed since the last time the service was called, the org/users should be updated.
+- Please write tests for the service, in `spec/services/github_sync_service_spec.rb`. We use rspec as the testing framework. To run rspec tests, run `bundle exec rspec`
 
 Feel free to ask us any clarifying questions you'd like if anything is unclear.
+
+## Deadline
+
+There is _no_ deadline for this task. Feel free to take your time to showcase your skills.
 
 ## Submission
 
