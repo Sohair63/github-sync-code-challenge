@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_06_30_073730) do
+ActiveRecord::Schema[7.1].define(version: 2025_07_23_204145) do
   create_table "github_orgs", force: :cascade do |t|
     t.string "source_org_id", null: false
     t.string "name", null: false
@@ -20,6 +20,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_06_30_073730) do
     t.string "avatar_url"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["source_org_id"], name: "index_github_orgs_on_source_org_id", unique: true
   end
 
   create_table "github_users", force: :cascade do |t|
@@ -33,6 +34,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_06_30_073730) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["github_org_id"], name: "index_github_users_on_github_org_id"
+    t.index ["source_user_id", "github_org_id"], name: "index_github_users_on_source_user_id_and_org_id", unique: true
   end
 
   add_foreign_key "github_users", "github_orgs"
