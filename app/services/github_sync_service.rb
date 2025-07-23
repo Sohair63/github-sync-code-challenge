@@ -1,5 +1,7 @@
 module GithubSyncService
   class << self
+    include Retryable
+
     def sync(org_name:)
       with_retries(max_attempts: 3, base_sleep: 1.0) do
         org_data = Github::FetchOrgService.call(org_name)
@@ -19,7 +21,7 @@ module GithubSyncService
     rescue Github::OrganizationNotFoundError => error
       Rails.logger.warn "[GithubSync] Organization not found: #{org_name}"
       raise error
-    rescue => error
+    rescue StandardError => error
       Rails.logger.error "[GithubSync] Sync failed for org #{org_name}: #{error.class} - #{error.message}"
       raise "Sync failed: #{error.message}"
     end
@@ -80,23 +82,6 @@ module GithubSyncService
       current_ids = users_data.map { |u| u["id"].to_s }
       deleted_count = org.github_users.where.not(source_user_id: current_ids).destroy_all.count
       Rails.logger.info "[GithubSync] Removed #{deleted_count} stale users for org #{org.login}"
-    end
-
-    def with_retries(max_attempts:, base_sleep:)
-      attempts = 0
-      begin
-        yield
-      rescue Faraday::TimeoutError, Faraday::ConnectionFailed => e
-        attempts += 1
-        if attempts < max_attempts
-          sleep base_sleep * attempts
-          Rails.logger.warn "[GithubSync] Retrying after error (attempt #{attempts}): #{e.class}"
-          retry
-        else
-          Rails.logger.error "[GithubSync] Giving up after #{attempts} attempts: #{e.class}"
-          raise
-        end
-      end
     end
   end
 end
