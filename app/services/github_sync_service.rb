@@ -81,6 +81,7 @@ module GithubSyncService
     def remove_stale_users(users_data, org)
       current_ids = users_data.map { |u| u["id"].to_s }
       deleted_count = org.github_users.where.not(source_user_id: current_ids).destroy_all.count
+
       Rails.logger.info "[GithubSync] Removed #{deleted_count} stale users for org #{org.login}"
     end
   end
