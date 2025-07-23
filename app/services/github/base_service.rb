@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 module Github
+  class OrganizationNotFoundError < StandardError; end
+
+  class RateLimitRetryError < StandardError; end
+
   class BaseService
     BASE_URL = "https://api.github.com"
 
@@ -42,13 +46,12 @@ module Github
 
           attempts += 1
 
-          raise :rate_limit_retry if attempts < max_retries
+          raise RateLimitRetryError if attempts < max_retries
           raise "GitHub rate limit exceeded and max retries reached."
         end
         response
-      rescue RuntimeError => e
-        retry if e.message == ":rate_limit_retry"
-        raise
+      rescue RateLimitRetryError
+        retry
       end
     end
   end

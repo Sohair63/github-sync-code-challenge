@@ -1,7 +1,5 @@
 module Github
   class FetchOrgService < BaseService
-    class OrganizationNotFoundError < StandardError; end
-
     attr_reader :org_name
 
     def initialize(org_name)
@@ -20,7 +18,7 @@ module Github
       when 200
         parse_body(response.body)
       when 404
-        raise OrganizationNotFoundError, "GitHub organization '#{org_name}' not found."
+        raise Github::OrganizationNotFoundError, "GitHub organization '#{org_name}' not found."
       else
         raise "GitHub API error: #{response.status} - #{response.body}"
       end
