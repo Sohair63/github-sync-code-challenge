@@ -1,5 +1,7 @@
 module Github
   class FetchOrgService < BaseService
+    class OrganizationNotFoundError < StandardError; end
+
     attr_reader :org_name
 
     def initialize(org_name)
@@ -7,20 +9,16 @@ module Github
     end
 
     def call
-      response = fetch_org_data
-      parse_response(response)
+      response = github_get("/orgs/#{org_name}")
+      handle_response(response)
     end
 
     private
 
-    def fetch_org_data
-      github_connection.get("/orgs/#{org_name}")
-    end
-
-    def parse_response(response)
+    def handle_response(response)
       case response.status
       when 200
-        JSON.parse(response.body)
+        parse_body(response.body)
       when 404
         raise OrganizationNotFoundError, "GitHub organization '#{org_name}' not found."
       else
@@ -28,10 +26,8 @@ module Github
       end
     end
 
-    def github_connection
-      super
+    def parse_body(body)
+      JSON.parse(body)
     end
   end
-
-  class OrganizationNotFoundError < StandardError; end
 end

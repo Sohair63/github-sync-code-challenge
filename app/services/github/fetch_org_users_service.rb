@@ -1,5 +1,7 @@
 module Github
   class FetchOrgUsersService < BaseService
+    class OrganizationNotFoundError < StandardError; end
+
     USERS_PER_PAGE = 100
 
     attr_reader :org_name
@@ -29,8 +31,11 @@ module Github
     end
 
     def fetch_users_page(page)
-      response = github_connection.get("/orgs/#{org_name}/members", per_page: USERS_PER_PAGE, page: page)
+      response = github_get("/orgs/#{org_name}/members", per_page: USERS_PER_PAGE, page: page)
+      handle_response(response)
+    end
 
+    def handle_response(response)
       case response.status
       when 200
         JSON.parse(response.body)
@@ -40,11 +45,5 @@ module Github
         raise "GitHub API error: #{response.status} - #{response.body}"
       end
     end
-
-    def github_connection
-      super
-    end
   end
-
-  class OrganizationNotFoundError < StandardError; end
 end
