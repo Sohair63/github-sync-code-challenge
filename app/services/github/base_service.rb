@@ -13,7 +13,9 @@ module Github
         conn.headers["Accept"] = "application/vnd.github+json"
         conn.headers["User-Agent"] = "GithubSyncService"
         # If you need authentication, add:
-        # conn.headers['Authorization'] = "Bearer ", ENV['GITHUB_TOKEN']
+        # PAT directly for better rate limit
+        # by default you will get 60 requests per hour per IP address
+        # conn.headers["Authorization"] = ENV['GITHUB_TOKEN']
       end
     end
   end
