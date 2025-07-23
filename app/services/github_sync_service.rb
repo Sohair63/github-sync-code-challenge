@@ -41,26 +41,39 @@ module GithubSyncService
 
     def upsert_users(users_data, org)
       now = Time.current
+      existing_users = org.github_users.index_by(&:source_user_id)
 
       rows = users_data.map do |user|
-        {
+        existing = existing_users[user["id"].to_s]
+        attrs = {
           source_user_id: user["id"].to_s,
           github_org_id: org.id,
           login: user["login"],
           avatar_url: user["avatar_url"],
           user_type: user["type"],
-          created_at: now,
+          created_at: existing&.created_at || now,
           updated_at: now,
         }
-      end
+        # Only upsert if new or changed
+        if existing.nil? || user_changed?(existing, attrs)
+          attrs
+        end
+      end.compact
 
       # rubocop:disable Rails/SkipsModelValidations
-      GithubUser.upsert_all(
-        rows,
-        unique_by: [:source_user_id, :github_org_id],
-        update_only: [:login, :avatar_url, :user_type, :updated_at],
-      )
+      unless rows.empty?
+        GithubUser.upsert_all(
+          rows,
+          unique_by: [:source_user_id, :github_org_id],
+          update_only: [:login, :avatar_url, :user_type, :updated_at],
+        )
+      end
       # rubocop:enable Rails/SkipsModelValidations
+    end
+
+    def user_changed?(existing_user, new_data)
+      existing_user.slice("login", "avatar_url",
+        "user_type") != new_data.slice(:login, :avatar_url, :user_type).transform_keys(&:to_s)
     end
 
     def remove_stale_users(users_data, org)
