@@ -1,3 +1,12 @@
+# 🚀 About this Challenge & My Journey
+
+This code challenge was part of my application process for a role at Subble ([subble.com](https://www.subble.com/)), where I advanced to and passed a technical interview with the CEO and co-founder, Jesse Duffield (who is also the creator of [lazygit](https://github.com/jesseduffield/lazygit)).
+
+You can view my code changes for this challenge in the branch here: [feature/sync-github-org-and-users](https://github.com/Sohair63/github-apis/compare/main...feature/sync-github-org-and-users)
+
+**Note:** I ultimately did not join Subble, but I am proud to have passed their rigorous technical interview process.
+
+---
 [![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=19974586&assignment_repo_type=AssignmentRepo)
 # Code challenge 🧑‍💻
 
