@@ -8,6 +8,7 @@
 /.bundle
 
 # Ignore all environment files (except templates).
+/.env*
 !/.env*.erb
 
 # Ignore all logfiles and tempfiles.
@@ -30,5 +31,3 @@
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
-config.bat
-node_modules
